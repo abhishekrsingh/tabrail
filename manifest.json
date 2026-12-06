@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "TabRail - Scrollable Tab Bar",
+  "version": "3.1",
+  "description": "Scroll through all your open tabs with < > arrows, filter by title, and jump to any tab, even with 100+ open.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TabRail",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "bar.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Open TabRail"
+    },
+    "scroll-right": {
+      "suggested_key": {
+        "default": "Alt+Shift+Right"
+      },
+      "description": "Jump 5 tabs to the right"
+    },
+    "scroll-left": {
+      "suggested_key": {
+        "default": "Alt+Shift+Left"
+      },
+      "description": "Jump 5 tabs to the left"
+    },
+    "jump-last": {
+      "suggested_key": {
+        "default": "Alt+Shift+Down"
+      },
+      "description": "Go to the last tab"
+    }
+  }
+}

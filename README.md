@@ -50,7 +50,7 @@ Chrome squeezes tabs smaller and smaller as you open more, until you can't read 
 
 ## Install (from source)
 
-1. Click **Code → Download ZIP** on this page and unzip it (or run `git clone`).
+1. Download the latest zip from the [Releases](../../releases) page (**Source code (zip)**), or click **Code → Download ZIP** on this page. Unzip it.
 2. Open `chrome://extensions` in Chrome.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the folder that contains `manifest.json`.
@@ -59,13 +59,24 @@ Chrome squeezes tabs smaller and smaller as you open more, until you can't read 
 
 ## Keyboard shortcuts
 
-| Shortcut | Action |
+| Default shortcut | Action |
 |---|---|
 | `Alt` + `Shift` + `T` | Open the TabRail popup |
-| `Alt` + `Shift` + `←` / `→` | Jump 5 tabs left or right |
+| `Alt` + `Shift` + `→` | Jump 5 tabs to the right |
+| `Alt` + `Shift` + `←` | Jump 5 tabs to the left |
 | `Alt` + `Shift` + `↓` | Go to the last tab |
 
-Change them at `chrome://extensions/shortcuts`. To change the jump distance, edit `STEP` in `background.js`.
+On a Mac, use `Option` in place of `Alt`.
+
+### Shortcut doesn't work, or you want different keys?
+
+On Windows, `Alt` + `Shift` is also the default way to switch input language, so Windows may take those keys before Chrome sees them. Other apps and extensions can also use the same keys. To choose your own:
+
+1. Open `chrome://extensions/shortcuts` in Chrome.
+2. Find **TabRail**.
+3. Click the box next to an action and press the keys you want, for example `Ctrl` + `Shift` + `K`. Chrome shows a message if the keys are already taken.
+
+Shortcuts work only when the browser window has focus. Click on the page first if you were typing in the address bar. To change how many tabs a jump covers, edit `STEP` in `background.js`.
 
 ## Settings
 
@@ -74,6 +85,16 @@ Open the toolbar popup:
 - **Show bar on pages**: turn the on-page bar on or off.
 - **Push page down**: move the page content below the bar so nothing is covered.
 - **Compact corner mode**: use the small floating bar instead of the full-width bar.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| The bar doesn't appear | Refresh the page. Tabs that were open before you installed TabRail need a reload. The bar never appears on `chrome://` pages, the New Tab page, the Chrome Web Store or PDFs. |
+| The bar covers part of a website | Turn off **Push page down**, or switch on **Compact corner mode**, in the toolbar popup. |
+| A shortcut does nothing | Set different keys at `chrome://extensions/shortcuts`. See the shortcuts section above. |
+| Tab icons show as plain circles | Some sites block outside images with strict security rules. This is expected. |
+| Error when loading the extension | Make sure you selected the folder that directly contains `manifest.json`. |
 
 ## FAQ
 
@@ -86,7 +107,7 @@ In a local test with simulated tabs in headless Chromium, the popup and the bar 
 The background script is idle until a tab opens, closes or changes. It does no polling and runs no timers while nothing happens.
 
 **Does it work in other Chromium browsers?**
-It should work in Chromium browsers that support Manifest V3 extensions, such as Edge and Brave. It has been tested only in Chrome.
+It is built for Chrome. Other Chromium browsers that support Manifest V3 extensions, such as Edge and Brave, may work but have not been tested.
 
 ## Limitations
 
